@@ -4,8 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>反应场 · 载入检查</title>
-<link rel="preload" href="./assets/pose-lite.task" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="./assets/vision/vision_wasm_internal.wasm" as="fetch" crossorigin="anonymous">
+<link rel="icon" type="image/svg+xml" href="./mark.svg">
 <style>html{background:#111318;color:#eee;font:18px system-ui}body{max-width:640px;margin:9vh auto;padding:0 18px}li{margin:.65em 0}</style>
 <h1>反应场 · 载入检查</h1>
 <p>这个页面只下载应用文件，不使用摄像头。</p>
@@ -15,22 +14,27 @@
     ['./assets/pose-lite.task', 5777746, '动作识别模型'],
     ['./assets/vision/vision_wasm_internal.wasm', 14665716, '识别引擎 WebAssembly'],
   ];
-  Promise.allSettled(downloads.map(async ([path, expected, name]) => {
-    const response = await fetch(path, { credentials: 'same-origin' });
-    if (!response.ok) throw Error(`${name}：HTTP ${response.status}`);
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    if (bytes.length !== expected || (path.endsWith('.wasm') && (bytes[0] !== 0 || bytes[1] !== 97 || bytes[2] !== 115 || bytes[3] !== 109))) {
-      throw Error(`${name}：文件长度或类型与发布版本不符`);
-    }
-    return `${name}：完整下载，${bytes.length.toLocaleString()} 字节`;
-  })).then((items) => {
-    const list = document.querySelector('#results');
-    list.replaceChildren(...items.map((item) => {
-      const li = document.createElement('li');
-      li.textContent = item.status === 'fulfilled' ? item.value : item.reason.message;
-      return li;
-    }));
-    document.title = items.every(item => item.status === 'fulfilled') ? '反应场 · 资源完整' : '反应场 · 资源未通过';
-  });
+  const list = document.querySelector('#results');
+  const pick = new URLSearchParams(location.search).get('part');
+  const selected = pick === 'model' ? [downloads[0]] : pick === 'engine' ? [downloads[1]] : downloads;
+  list.replaceChildren();
+  let checked = 0;
+  for (const [path, expected, name] of selected) {
+    const li = document.createElement('li'); list.append(li);
+    const started = performance.now();
+    try {
+      // Diagnostic only: wait for the full response before the browser report observes document completion.
+      const request = new XMLHttpRequest();
+      request.open('GET', path, false);
+      request.overrideMimeType('text/plain; charset=x-user-defined');
+      request.send();
+      if (request.status !== 200) throw Error(`HTTP ${request.status}`);
+      const data = request.responseText;
+      if (data.length !== expected || (path.endsWith('.wasm') && data.slice(0, 4) !== '\u0000asm')) throw Error(`文件长度或类型不匹配 (${data.length})`);
+      checked++;
+      li.textContent = `${name}：完整下载，${data.length.toLocaleString()} 字节，用时 ${((performance.now() - started) / 1000).toFixed(1)} 秒`;
+    } catch (error) { li.textContent = `${name}：${error.message}`; }
+  }
+  document.title = checked === selected.length ? '反应场 · 资源完整' : '反应场 · 资源未通过';
 </script>
 </html>

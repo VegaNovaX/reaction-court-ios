@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="四种不碰屏幕的反应训练。抬手、判断、闪现靶和守门侧步，打开链接即可开始。">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta property="og:title" content="反应场 · 体感反应训练">
+  <meta property="og:description" content="四种体感训练。看到信号，做出动作。iPhone 无需安装。">
+  <title>反应场 · 体感反应训练</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-flash" viewBox="0 0 24 24"><path d="M13.5 2 4 13h7l-.5 9L20 11h-7z"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M12 19v-7m0 1-8-8m0 0v5m0-5h5m3 8 8-8m0 0h-5m5 0v5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></symbol>
+    <symbol id="i-goal" viewBox="0 0 24 24"><path d="M2.5 19V5h19v14m-19 0h19M7 5v14m10-14v14M3 9h18m-18 5h18"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 12V5m0 7h7m2-5v5l3.5 2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10 5.8-3v10l-5.8-3"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v2"/></symbol>
+    <symbol id="i-body" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M4 10l8-2 8 2M12 8v7m-4 6 4-6 4 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell header-content">
+      <button type="button" class="brand" id="home-link" aria-label="反应场首页"><span class="brand-mark"><svg><use href="#i-flash"/></svg></span><span>反应场<span class="brand-en">REACTION COURT</span></span></button>
+      <button type="button" id="history-link" class="button quiet compact"><svg><use href="#i-history"/></svg><span>训练记录</span></button>
+    </div>
+  </header>
+
+  <main class="shell" id="app">
+    <section id="home-view" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="pulse-dot"></span> 体感反应训练</div>
+          <h1 id="home-title">看到信号，<br><em>做出动作。</em></h1>
+          <p>抬手、判断、侧步。用 iPhone 的前置摄像头练反应，训练时不用碰屏幕。</p>
+          <button type="button" class="button main-button" id="quick-start">开始基础反应 <svg><use href="#i-next"/></svg></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 420 325" class="radar" fill="none">
+            <defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="#d5f465" stroke-opacity=".16" stroke-width="1"/></pattern></defs>
+            <rect x="22" y="14" width="376" height="296" rx="32" fill="url(#grid)" opacity=".75"/>
+            <g stroke="#d5f465"><circle cx="210" cy="163" r="127" opacity=".20" stroke-dasharray="2 7"/><circle cx="210" cy="163" r="101" opacity=".28"/><circle cx="210" cy="163" r="73" opacity=".43"/><circle cx="210" cy="163" r="44" opacity=".58"/><path d="M210 31v264M78 163h264" opacity=".24"/></g>
+            <path d="m210 163 89-89a126 126 0 0 1 31 50z" fill="#d9f87a" fill-opacity=".15"/>
+            <path d="m210 163 89-89" stroke="#d9f87a" opacity=".72"/>
+            <circle cx="210" cy="163" r="13" fill="#dbf678" fill-opacity=".22"/><circle cx="210" cy="163" r="4" fill="#e2ff80"/>
+            <g fill="#e2ff80"><circle cx="271" cy="103" r="5"/><circle cx="145" cy="212" r="3" opacity=".75"/><circle cx="303" cy="220" r="3" opacity=".55"/></g>
+            <g stroke="#abd34a" opacity=".55" stroke-width="2"><path d="M46 58V37h21m286 0h21v21M46 267v21h21m286 0h21v-21"/></g>
+            <g fill="#c8e37c" font-size="9" font-family="ui-monospace,monospace" letter-spacing="1.5" opacity=".75"><text x="60" y="61">SIGNAL</text><text x="303" y="271">MOTION / 01</text></g>
+          </svg>
+          <span class="art-chip">● MOTION READY</span>
+        </div>
+      </div>
+
+      <section class="modes" aria-labelledby="modes-title">
+        <div class="section-head"><div><div class="kicker">PICK A DRILL</div><h2 id="modes-title">四种练法</h2></div><span class="section-note"><svg><use href="#i-body"/></svg> 全部支持体感</span></div>
+        <div class="mode-grid" id="mode-grid"></div>
+      </section>
+      <div class="home-note"><svg><use href="#i-lock"/></svg><span>摄像头画面只在本机处理，不上传。每局 12 轮，成绩按模式留在本机。</span></div>
+    </section>
+
+    <section id="training-view" class="inner-view" aria-labelledby="mode-title" hidden>
+      <div class="inner-head"><button type="button" class="button quiet compact" id="back-home"><svg><use href="#i-back"/></svg> 返回</button><span class="small-pill" id="mode-label"></span></div>
+      <h1 class="view-title" id="mode-title" tabindex="-1"></h1>
+      <p id="mode-brief" class="view-intro"></p>
+
+      <div class="training-grid">
+        <div class="stage" id="stage" data-look="setup" aria-label="反应训练信号">
+          <div class="stage-top"><span class="stage-status"><span></span><b id="stage-status">待开始</b></span><span id="round-info">12 轮 / 体感</span></div>
+          <div class="stage-display" id="stage-display">
+            <div class="cue-lane" id="left-lane" aria-hidden="true"></div>
+            <div class="cue-lane" id="right-lane" aria-hidden="true"></div>
+            <div class="stage-center" id="stage-center">
+              <div class="cue-symbol" id="cue-symbol" aria-hidden="true"></div>
+              <div class="cue-title" id="cue-title">准备开始</div>
+              <div class="cue-sub" id="cue-sub">训练开始后不用碰屏幕</div>
+              <button type="button" id="camera-action" class="button main-button stage-button"><svg><use href="#i-camera"/></svg><span id="camera-action-label">开启摄像头</span></button>
+            </div>
+          </div>
+          <div class="message stage-message" id="camera-message" role="status" hidden></div>
+          <div class="stage-foot"><span id="progress-label">体感输入</span><div class="round-meter" id="round-meter" aria-hidden="true"></div></div>
+        </div>
+
+        <aside class="camera-panel" aria-label="摄像头与站位">
+          <div class="camera-head"><span><svg><use href="#i-camera"/></svg> 站位预览</span><span class="camera-state" id="camera-state">未开启</span></div>
+          <div class="camera-frame" id="camera-frame">
+            <video id="camera" autoplay muted playsinline disablepictureinpicture aria-hidden="true"></video>
+            <span class="viewfinder" aria-hidden="true"></span>
+            <svg class="camera-placeholder" aria-hidden="true"><use href="#i-body"/></svg>
+            <span id="camera-tag">授权后显示</span>
+          </div>
+          <div class="align-track" id="align-track" hidden><span id="align-fill"></span></div>
+          <p class="camera-help" id="camera-help"></p>
+          <div class="camera-actions">
+            <button type="button" id="cancel-session" class="button quiet" hidden>结束本局</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="result-view" class="inner-view" aria-labelledby="result-title" hidden>
+      <div class="inner-head"><button type="button" class="button quiet compact" id="result-home"><svg><use href="#i-back"/></svg> 返回</button><span class="small-pill" id="result-mode"></span></div>
+      <div class="result-panel">
+        <div class="kicker">SESSION COMPLETE</div><h1 id="result-title" class="view-title" tabindex="-1">本局完成</h1>
+        <p class="view-intro">反应时间是从信号出现到检测到动作的估算值。</p>
+        <div id="result-metrics" class="result-metrics"></div>
+        <div id="result-breakdown" class="breakdown"></div>
+        <div class="panel-actions"><button type="button" class="button main-button" id="play-again">再练一局 <svg><use href="#i-next"/></svg></button><button type="button" class="button quiet" id="result-history">查看历史成绩</button></div>
+      </div>
+    </section>
+
+    <section id="history-view" class="inner-view" aria-labelledby="history-title" hidden>
+      <div class="inner-head"><button type="button" class="button quiet compact" id="history-home"><svg><use href="#i-back"/></svg> 返回</button></div>
+      <h1 id="history-title" class="view-title" tabindex="-1">训练记录</h1><p class="view-intro">只保存在这台设备上，每次完成一局后更新。</p>
+      <div id="history-list" class="history-list"></div>
+    </section>
+    <noscript><p class="message">请启用 JavaScript 以使用摄像头体感训练。</p></noscript>
+  </main>
+  <footer class="shell site-footer"><span>反应场 <span class="faint">/</span> REACTION COURT</span><span>不用安装 · 仅本机处理画面</span></footer>
+</body>
+</html>

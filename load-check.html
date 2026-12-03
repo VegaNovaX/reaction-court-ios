@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>反应场 · 载入检查</title>
+<link rel="preload" href="./assets/pose-lite.task" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="./assets/vision/vision_wasm_internal.wasm" as="fetch" crossorigin="anonymous">
+<style>html{background:#111318;color:#eee;font:18px system-ui}body{max-width:640px;margin:9vh auto;padding:0 18px}li{margin:.65em 0}</style>
+<h1>反应场 · 载入检查</h1>
+<p>这个页面只下载应用文件，不使用摄像头。</p>
+<ul id="results"><li>正在校验文件…</li></ul>
+<script>
+  const downloads = [
+    ['./assets/pose-lite.task', 5777746, '动作识别模型'],
+    ['./assets/vision/vision_wasm_internal.wasm', 14665716, '识别引擎 WebAssembly'],
+  ];
+  Promise.allSettled(downloads.map(async ([path, expected, name]) => {
+    const response = await fetch(path, { credentials: 'same-origin' });
+    if (!response.ok) throw Error(`${name}：HTTP ${response.status}`);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (bytes.length !== expected || (path.endsWith('.wasm') && (bytes[0] !== 0 || bytes[1] !== 97 || bytes[2] !== 115 || bytes[3] !== 109))) {
+      throw Error(`${name}：文件长度或类型与发布版本不符`);
+    }
+    return `${name}：完整下载，${bytes.length.toLocaleString()} 字节`;
+  })).then((items) => {
+    const list = document.querySelector('#results');
+    list.replaceChildren(...items.map((item) => {
+      const li = document.createElement('li');
+      li.textContent = item.status === 'fulfilled' ? item.value : item.reason.message;
+      return li;
+    }));
+    document.title = items.every(item => item.status === 'fulfilled') ? '反应场 · 资源完整' : '反应场 · 资源未通过';
+  });
+</script>
+</html>
